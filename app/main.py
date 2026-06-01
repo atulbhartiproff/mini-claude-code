@@ -42,7 +42,7 @@ def main():
             break
 
         for tool_call in message.tool_calls:
-            tool = read_file if tool_call.function.name == "ReadFile" else write_file
+            tool = read_file if tool_call.function.name == "Read" else write_file
             tool_args = tool_call.function.arguments
             args = json.loads(tool_args)
             result = tool(**args)
