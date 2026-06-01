@@ -4,7 +4,7 @@ import os
 
 from openai import OpenAI
 
-from .utils import get_tools, read_file, write_file
+from .utils import bash, get_tools, read_file, write_file
 
 API_KEY = os.getenv("OPENROUTER_API_KEY")
 BASE_URL = os.getenv("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v1")
@@ -41,8 +41,10 @@ def main():
             print(message.content)
             break
 
+        tool_map = {"Read": read_file, "Write": write_file, "Bash": bash}
+
         for tool_call in message.tool_calls:
-            tool = read_file if tool_call.function.name == "Read" else write_file
+            tool = tool_map[tool_call.function.name]
             tool_args = tool_call.function.arguments
             args = json.loads(tool_args)
             result = tool(**args)

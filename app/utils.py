@@ -1,5 +1,11 @@
 import json
 import os
+import subprocess
+
+
+def bash(command: str) -> str:
+    result = subprocess.run(command, shell=True, capture_output=True, text=True)
+    return result.stdout if result.stdout else result.stderr
 
 
 def get_tools() -> list:
